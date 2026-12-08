@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeatMind AI 3D 演示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="stage"></div>
+
+    <!-- 状态面板：当前阶段 / 温度 / 进度 / 冷却方式 -->
+    <div id="hud">
+      <div class="chip">
+        <span class="label">当前阶段</span>
+        <span id="phase" class="value">待机</span>
+      </div>
+      <div class="chip">
+        <span class="label">模拟温度</span>
+        <span id="temp" class="value">25 ℃</span>
+      </div>
+      <div class="chip">
+        <span class="label">模拟进度</span>
+        <span id="progress" class="value">0%</span>
+      </div>
+      <div class="chip">
+        <span class="label">冷却方式</span>
+        <span id="cooling" class="value">—</span>
+      </div>
+    </div>
+
+    <!-- 温度标尺图例 -->
+    <div id="legend">
+      <div class="legend-title">温度 ℃</div>
+      <div class="bar"></div>
+      <div class="tick t1000">1000</div>
+      <div class="tick t500">500</div>
+      <div class="tick t25">25</div>
+      <div id="legend-temp">当前 25 ℃</div>
+      <div class="legend-note">教学示意色标</div>
+    </div>
+
+    <!-- 实时温度-时间曲线（随 3D 动画同步绘制） -->
+    <div id="mini-chart-wrap">
+      <div class="mini-title">温度 - 时间（实时）</div>
+      <canvas id="mini-chart" width="260" height="130"></canvas>
+    </div>
+
+    <!-- 动画与视图控制 -->
+    <div id="controls">
+      <button id="btn-start" class="btn btn-primary">开始模拟</button>
+      <button id="btn-pause" class="btn">暂停</button>
+      <button id="btn-resume" class="btn">继续</button>
+      <button id="btn-reset" class="btn">重置</button>
+      <button id="btn-section" class="btn">剖面</button>
+      <button id="btn-view" class="btn">复位视角</button>
+    </div>
+
+    <!-- Three.js 加载失败提示 -->
+    <div id="cdn-fallback" class="hidden">
+      <div class="fallback-inner">
+        <strong>3D 引擎加载失败</strong>
+        <p>Three.js 未能加载成功，请检查网络连接后刷新页面。<br>首次加载需要联网获取 Three.js 资源。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js（CDN，UMD 构建；若加载失败会显示上方提示） -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- 参数由 Python 注入 -->
+  <script>
+    window.HM_PARAMS = __HM_PARAMS__;
+  </script>
+
+  <script src="animation.js"></script>
+</body>
+</html>
